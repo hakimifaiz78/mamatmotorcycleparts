@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mamat Motorcycle Parts — Spare Part & Aksesori Moto</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1a3a5c;
+    --accent: #e8420a;
+    --accent2: #f5a623;
+    --bg: #f4f2ee;
+    --white: #ffffff;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --border: #ddd9d0;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Barlow', sans-serif; background: var(--bg); color: var(--text); }
+
+  /* NAVBAR */
+  nav {
+    background: var(--primary);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 24px; flex: 1; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+  .nav-links a:hover, .nav-links a.active { color: #fff; }
+  .nav-search {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 6px;
+    padding: 8px 14px;
+    gap: 8px;
+    width: 240px;
+  }
+  .nav-search input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 13px;
+    width: 100%;
+    font-family: 'Barlow', sans-serif;
+  }
+  .nav-search input::placeholder { color: rgba(255,255,255,0.5); }
+  .nav-search svg { opacity: 0.6; flex-shrink: 0; }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .nav-icon {
+    position: relative;
+    color: rgba(255,255,255,0.8);
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 6px;
+    transition: background 0.2s;
+  }
+  .nav-icon:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .nav-badge {
+    position: absolute;
+    top: 2px; right: 2px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .btn-login {
+    padding: 7px 18px;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 6px;
+    color: #fff;
+    font-size: 13px;
+    font-family: 'Barlow', sans-serif;
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-login:hover { background: rgba(255,255,255,0.1); }
+  .btn-daftar {
+    padding: 7px 18px;
+    border: none;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Barlow', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-daftar:hover { background: #c93508; }
+
+  /* HERO */
+  .hero {
+    background: var(--primary);
+    padding: 64px 40px;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -80px; top: -80px;
+    width: 500px; height: 500px;
+    background: rgba(232,66,10,0.08);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: 200px; bottom: -100px;
+    width: 300px; height: 300px;
+    background: rgba(245,166,35,0.06);
+    border-radius: 50%;
+  }
+  .hero-text { flex: 1; position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(232,66,10,0.15);
+    border: 1px solid rgba(232,66,10,0.3);
+    color: #f87a50;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 58px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.05;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    margin-bottom: 32px;
+    max-width: 480px;
+  }
+  .hero-btns { display: flex; gap: 12px; }
+  .btn-hero {
+    padding: 13px 28px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'Barlow', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+  .btn-hero.primary { background: var(--accent); color: #fff; }
+  .btn-hero.primary:hover { background: #c93508; }
+  .btn-hero.secondary { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+  .btn-hero.secondary:hover { background: rgba(255,255,255,0.08); }
+  .hero-visual {
+    width: 380px;
+    height: 280px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-visual svg { opacity: 0.4; }
+  .hero-visual-text {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    gap: 12px;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 10px 14px;
+    flex: 1;
+  }
+  .hero-stat-num { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700; color: #fff; }
+  .hero-stat-label { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--accent);
+    display: flex;
+  }
+  .stat-item {
+    flex: 1;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-right: 1px solid rgba(255,255,255,0.2);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item svg { flex-shrink: 0; color: rgba(255,255,255,0.7); }
+  .stat-item-text { font-size: 13px; font-weight: 600; color: #fff; }
+  .stat-item-sub { font-size: 11px; color: rgba(255,255,255,0.7); }
+
+  /* SECTION */
+  .section { padding: 56px 40px; }
+  .section-alt { background: var(--white); }
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--text);
+  }
+  .section-title span { color: var(--accent); }
+  .section-sub { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .see-all {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    transition: gap 0.2s;
+    white-space: nowrap;
+    padding-bottom: 4px;
+  }
+  .see-all:hover { gap: 8px; }
+
+  /* CATEGORIES */
+  .cat-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .cat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .cat-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .cat-icon {
+    width: 52px; height: 52px;
+    background: #fff3ee;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 12px;
+  }
+  .cat-icon svg { color: var(--accent); }
+  .cat-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .cat-count { font-size: 12px; color: var(--muted); }
+
+  /* FILTER */
+  .filter-row { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+  .chip {
+    padding: 7px 18px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    background: var(--white);
+    transition: all 0.15s;
+    font-family: 'Barlow', sans-serif;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* PRODUCTS */
+  .prod-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .prod-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .prod-card:hover { border-color: #bbb; transform: translateY(-3px); }
+  .prod-img {
+    height: 150px;
+    background: #f8f6f2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .prod-img svg { color: #ccc; }
+  .prod-tag {
+    position: absolute;
+    top: 10px; left: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 4px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+  .tag-sale { background: var(--accent); color: #fff; }
+  .tag-new { background: var(--primary); color: #fff; }
+  .tag-hot { background: var(--accent2); color: #7a4e00; }
+  .prod-wish {
+    position: absolute;
+    top: 10px; right: 10px;
+    width: 30px; height: 30px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .prod-wish:hover { border-color: var(--accent); color: var(--accent); }
+  .prod-wish svg { color: var(--muted); }
+  .prod-body { padding: 14px; }
+  .prod-brand { font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .prod-name { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 10px; line-height: 1.4; }
+  .prod-bottom { display: flex; align-items: center; justify-content: space-between; }
+  .prod-price { font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; color: var(--primary); }
+  .prod-old { font-size: 12px; color: var(--muted); text-decoration: line-through; display: block; }
+  .add-btn {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Barlow', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .add-btn:hover { background: var(--accent); }
+  .prod-rating { display: flex; align-items: center; gap: 4px; margin-bottom: 8px; }
+  .stars { color: var(--accent2); font-size: 13px; }
+  .rating-count { font-size: 12px; color: var(--muted); }
+
+  /* PROMO BANNER */
+  .promo-banner {
+    margin: 0 40px 56px;
+    background: var(--primary);
+    border-radius: 12px;
+    padding: 40px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .promo-banner::before {
+    content: '';
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 280px; height: 280px;
+    background: rgba(232,66,10,0.12);
+    border-radius: 50%;
+  }
+  .promo-text h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .promo-text h2 span { color: var(--accent2); }
+  .promo-text p { color: rgba(255,255,255,0.65); font-size: 14px; }
+  .promo-code {
+    background: rgba(255,255,255,0.1);
+    border: 1px dashed rgba(255,255,255,0.4);
+    border-radius: 8px;
+    padding: 16px 28px;
+    text-align: center;
+    position: relative; z-index: 1;
+  }
+  .promo-code-label { font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 6px; }
+  .promo-code-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--accent2);
+    letter-spacing: 3px;
+  }
+  .promo-code-sub { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 36px;
+    width: 420px;
+    max-width: 90vw;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 20px;
+    line-height: 1;
+  }
+  .modal h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .modal-sub { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+  .form-group { margin-bottom: 16px; }
+  .form-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+  .form-input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: 'Barlow', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+    background: var(--bg);
+    color: var(--text);
+  }
+  .form-input:focus { border-color: var(--primary); }
+  .btn-submit {
+    width: 100%;
+    padding: 12px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'Barlow', sans-serif;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s;
+  }
+  .btn-submit:hover { background: #c93508; }
+  .modal-switch { text-align: center; margin-top: 16px; font-size: 13px; color: var(--muted); }
+  .modal-switch a { color: var(--accent); cursor: pointer; font-weight: 600; }
+
+  /* CART SIDEBAR */
+  .cart-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 200;
+  }
+  .cart-overlay.open { display: block; }
+  .cart-sidebar {
+    position: fixed;
+    top: 0; right: -420px;
+    width: 400px;
+    height: 100vh;
+    background: var(--white);
+    z-index: 201;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.3s ease;
+    box-shadow: -4px 0 24px rgba(0,0,0,0.1);
+  }
+  .cart-sidebar.open { right: 0; }
+  .cart-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cart-head h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700; }
+  .cart-close { background: none; border: none; cursor: pointer; color: var(--muted); font-size: 22px; }
+  .cart-body { flex: 1; overflow-y: auto; padding: 16px 24px; }
+  .cart-empty { text-align: center; padding: 60px 20px; color: var(--muted); }
+  .cart-empty svg { margin-bottom: 12px; opacity: 0.3; }
+  .cart-item {
+    display: flex;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+  }
+  .cart-item-img {
+    width: 60px; height: 60px;
+    background: #f8f6f2;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .cart-item-img svg { color: #ccc; }
+  .cart-item-name { font-size: 13px; font-weight: 500; flex: 1; }
+  .cart-item-brand { font-size: 11px; color: var(--accent); font-weight: 700; text-transform: uppercase; margin-bottom: 3px; }
+  .cart-item-price { font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 700; color: var(--primary); }
+  .qty-ctrl { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .qty-btn {
+    width: 26px; height: 26px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--bg);
+    cursor: pointer;
+    font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text);
+  }
+  .qty-num { font-size: 14px; font-weight: 600; min-width: 20px; text-align: center; }
+  .cart-remove { color: var(--muted); cursor: pointer; background: none; border: none; font-size: 18px; transition: color 0.2s; }
+  .cart-remove:hover { color: var(--accent); }
+  .cart-foot { padding: 20px 24px; border-top: 1px solid var(--border); }
+  .cart-total { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .cart-total-label { font-size: 14px; font-weight: 600; }
+  .cart-total-val { font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 700; color: var(--primary); }
+  .btn-checkout {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Barlow', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-checkout:hover { background: #c93508; }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--primary);
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    z-index: 300;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+  .toast.show { display: flex; animation: slideUp 0.3s ease; }
+  @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  /* FOOTER */
+  footer {
+    background: var(--primary);
+    padding: 56px 40px 32px;
+  }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  .footer-brand { font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 700; color: #fff; margin-bottom: 12px; }
+  .footer-brand span { color: var(--accent); }
+  .footer-desc { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.8; max-width: 280px; }
+  .footer-col h4 { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 10px; cursor: pointer; text-decoration: none; transition: color 0.2s; }
+  .footer-col a:hover { color: #fff; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.35); }
+  .footer-pay { display: flex; gap: 8px; }
+  .pay-badge { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 4px; padding: 4px 10px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.6); }
+
+  /* NOTIFICATION DOT */
+  #cart-count { display: none; }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="logo" href="#">Mamat <span>Moto</span> Parts</a>
+  <div class="nav-links">
+    <a class="active" onclick="showSection('home')">Laman Utama</a>
+    <a onclick="showSection('produk')">Produk</a>
+    <a>Jenama</a>
+    <a>Promosi</a>
+    <a>Hubungi</a>
+  </div>
+  <div class="nav-search">
+    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input placeholder="Cari spare part, aksesori..." oninput="filterProducts(this.value)" />
+  </div>
+  <div class="nav-right">
+    <div class="nav-icon" onclick="toggleCart()">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="nav-badge" id="cart-count">0</span>
+    </div>
+    <button class="btn-login" onclick="openModal('login')">Log masuk</button>
+    <button class="btn-daftar" onclick="openModal('daftar')">Daftar</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-tag">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      Penghantaran Laju Seluruh Malaysia
+    </div>
+    <h1>Spare Part Original<br><span>Honda EX5</span></h1>
+    <p>Pakar spare part Honda EX5 nombor 1 di Malaysia. Produk original berkualiti, harga berpatutan, penghantaran selamat ke seluruh Malaysia.</p>
+    <div class="hero-btns">
+      <button class="btn-hero primary" onclick="showSection('produk')">Beli Sekarang</button>
+      <button class="btn-hero secondary" onclick="showSection('produk')">Lihat Katalog</button>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <svg width="120" height="80" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" color="white"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3"/><circle cx="13" cy="17" r="3"/><circle cx="21" cy="17" r="3"/><path d="M13 17h-4M21 14v-4a2 2 0 0 0-2-2h-4.5l-3 4"/></svg>
+    <div class="hero-visual-text">
+      <div class="hero-stat"><div class="hero-stat-num">500+</div><div class="hero-stat-label">Part EX5</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">100%</div><div class="hero-stat-label">Original</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">4.9★</div><div class="hero-stat-label">Rating</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+    <div><div class="stat-item-text">Penghantaran Percuma</div><div class="stat-item-sub">Untuk order melebihi RM150</div></div>
+  </div>
+  <div class="stat-item">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <div><div class="stat-item-text">100% Produk Original</div><div class="stat-item-sub">Dijamin tulen, ada resit</div></div>
+  </div>
+  <div class="stat-item">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+    <div><div class="stat-item-text">Pulangan 7 Hari</div><div class="stat-item-sub">Mudah dan tanpa soalan</div></div>
+  </div>
+  <div class="stat-item">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+    <div><div class="stat-item-text">Sokongan 24/7</div><div class="stat-item-sub">WhatsApp & Live Chat</div></div>
+  </div>
+</div>
+
+<!-- KATEGORI -->
+<section class="section section-alt">
+  <div class="section-head">
+    <div>
+      <div class="section-title">Kategori <span>Spare Part EX5</span></div>
+      <div class="section-sub">Pilih kategori spare part Honda EX5 yang anda cari</div>
+    </div>
+    <a class="see-all">Semua kategori →</a>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card" onclick="filterByCategory('Enjin')">
+      <div class="cat-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg></div>
+      <div class="cat-name">Enjin</div><div class="cat-count">98 produk</div>
+    </div>
+    <div class="cat-card" onclick="filterByCategory('Brek')">
+      <div class="cat-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg></div>
+      <div class="cat-name">Brek & Tayar</div><div class="cat-count">64 produk</div>
+    </div>
+    <div class="cat-card" onclick="filterByCategory('Elektrik')">
+      <div class="cat-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+      <div class="cat-name">Elektrik</div><div class="cat-count">57 produk</div>
+    </div>
+    <div class="cat-card" onclick="filterByCategory('Transmisi')">
+      <div class="cat-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
+      <div class="cat-name">Transmisi</div><div class="cat-count">72 produk</div>
+    </div>
+    <div class="cat-card" onclick="filterByCategory('Badan')">
+      <div class="cat-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+      <div class="cat-name">Badan & Cover</div><div class="cat-count">89 produk</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUK -->
+<section class="section" id="produk-section">
+  <div class="section-head">
+    <div>
+      <div class="section-title">Produk <span>Terlaris</span></div>
+      <div class="section-sub">Spare part dan aksesori paling popular minggu ini</div>
+    </div>
+    <a class="see-all">Lihat semua →</a>
+  </div>
+  <div class="filter-row" id="filter-row">
+    <span class="chip active" onclick="setFilter(this,'Semua')">Semua</span>
+    <span class="chip" onclick="setFilter(this,'Yamaha')">Yamaha</span>
+    <span class="chip" onclick="setFilter(this,'Honda')">Honda</span>
+    <span class="chip" onclick="setFilter(this,'Kawasaki')">Kawasaki</span>
+    <span class="chip" onclick="setFilter(this,'Suzuki')">Suzuki</span>
+    <span class="chip" onclick="setFilter(this,'Modenas')">Modenas</span>
+  </div>
+  <div class="prod-grid" id="prod-grid"></div>
+</section>
+
+<!-- PROMO BANNER -->
+<div class="promo-banner">
+  <div class="promo-text">
+    <h2>Jimat Lebih <span>RM30</span> Hari Ini</h2>
+    <p>Guna kod promosi di bawah semasa checkout. Terhad untuk 50 penggunaan sahaja!</p>
+  </div>
+  <div class="promo-code">
+    <div class="promo-code-label">KOD PROMOSI</div>
+    <div class="promo-code-val">MOTO30</div>
+    <div class="promo-code-sub">Min. pembelian RM150</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Mamat <span>Moto</span> Parts</div>
+      <p class="footer-desc">Kedai spare part dan aksesori moto online terpercaya di Malaysia. Produk original, harga berpatutan, penghantaran laju.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Produk</h4>
+      <a>Enjin & transmisi</a>
+      <a>Brek & tayar</a>
+      <a>Elektrik & bateri</a>
+      <a>Aksesori moto</a>
+    </div>
+    <div class="footer-col">
+      <h4>Akaun</h4>
+      <a onclick="openModal('login')">Log masuk</a>
+      <a onclick="openModal('daftar')">Daftar akaun</a>
+      <a>Pesanan saya</a>
+      <a>Wishlist</a>
+    </div>
+    <div class="footer-col">
+      <h4>Bantuan</h4>
+      <a>WhatsApp kami</a>
+      <a>Cara pembelian</a>
+      <a>Polisi pulangan</a>
+      <a>FAQ</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Mamat Motorcycle Parts. Hak cipta terpelihara.</div>
+    <div class="footer-pay">
+      <span class="pay-badge">FPX</span>
+      <span class="pay-badge">Maybank</span>
+      <span class="pay-badge">CIMB</span>
+      <span class="pay-badge">TNG</span>
+      <span class="pay-badge">Grab</span>
+    </div>
+  </div>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="modal-login">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('login')">✕</button>
+    <h2>Log Masuk</h2>
+    <p class="modal-sub">Selamat kembali ke Mamat Motorcycle Parts!</p>
+    <div class="form-group">
+      <label class="form-label">E-mel</label>
+      <input class="form-input" type="email" placeholder="contoh@email.com" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Kata laluan</label>
+      <input class="form-input" type="password" placeholder="••••••••" />
+    </div>
+    <button class="btn-submit">Log Masuk</button>
+    <div class="modal-switch">Belum ada akaun? <a onclick="switchModal('daftar')">Daftar sekarang</a></div>
+  </div>
+</div>
+
+<!-- DAFTAR MODAL -->
+<div class="modal-overlay" id="modal-daftar">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('daftar')">✕</button>
+    <h2>Daftar Akaun</h2>
+    <p class="modal-sub">Buat akaun percuma, mula beli-belah!</p>
+    <div class="form-group">
+      <label class="form-label">Nama penuh</label>
+      <input class="form-input" type="text" placeholder="Ahmad bin Ali" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">E-mel</label>
+      <input class="form-input" type="email" placeholder="contoh@email.com" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">No. telefon</label>
+      <input class="form-input" type="tel" placeholder="01X-XXXXXXX" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Kata laluan</label>
+      <input class="form-input" type="password" placeholder="Min. 8 aksara" />
+    </div>
+    <button class="btn-submit">Daftar Sekarang</button>
+    <div class="modal-switch">Sudah ada akaun? <a onclick="switchModal('login')">Log masuk</a></div>
+  </div>
+</div>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-head">
+    <h3>Troli Saya</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cart-body">
+    <div class="cart-empty" id="cart-empty">
+      <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <p style="font-size:14px;margin-top:8px">Troli anda kosong</p>
+    </div>
+  </div>
+  <div class="cart-foot">
+    <div class="cart-total">
+      <span class="cart-total-label">Jumlah:</span>
+      <span class="cart-total-val" id="cart-total">RM 0</span>
+    </div>
+    <button class="btn-checkout">Teruskan Pembayaran</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toast-msg">Produk ditambah ke troli!</span>
+</div>
+
+<script>
+const products = [
+  { id:1, name:'Minyak enjin Yamalube 10W-40', brand:'Yamaha', cat:'Enjin', price:28, oldPrice:35, tag:'sale', rating:5, reviews:42 },
+  { id:2, name:'Spark plug iridium CR7HIX', brand:'NGK', cat:'Enjin', price:45, oldPrice:null, tag:'', rating:4, reviews:18 },
+  { id:3, name:'Pad brek depan Racing', brand:'Brembo', cat:'Brek', price:89, oldPrice:null, tag:'new', rating:5, reviews:7 },
+  { id:4, name:'Bateri moto 12V 5Ah YTX5L-BS', brand:'Yuasa', cat:'Elektrik', price:120, oldPrice:145, tag:'sale', rating:4, reviews:31 },
+  { id:5, name:'Rantai gigi 428H 120L', brand:'DID', cat:'Transmisi', price:55, oldPrice:null, tag:'hot', rating:5, reviews:24 },
+  { id:6, name:'Air filter sport K&N', brand:'Honda', cat:'Enjin', price:78, oldPrice:95, tag:'sale', rating:4, reviews:15 },
+  { id:7, name:'Tayar tubeless Battlax 90/80-17', brand:'Bridgestone', cat:'Brek', price:145, oldPrice:null, tag:'new', rating:5, reviews:9 },
+  { id:8, name:'Lampu depan LED H4 6000K', brand:'Modenas', cat:'Elektrik', price:38, oldPrice:50, tag:'sale', rating:4, reviews:37 },
+  { id:9, name:'Shock absorber belakang sport', brand:'Kawasaki', cat:'Transmisi', price:210, oldPrice:null, tag:'', rating:5, reviews:6 },
+  { id:10, name:'Grip handle racing anti-slip', brand:'Suzuki', cat:'Aksesori', price:22, oldPrice:null, tag:'hot', rating:4, reviews:52 },
+  { id:11, name:'Cover seat custom waterproof', brand:'Yamaha', cat:'Aksesori', price:48, oldPrice:65, tag:'sale', rating:4, reviews:28 },
+  { id:12, name:'Throttle body cleaner spray', brand:'NGK', cat:'Enjin', price:18, oldPrice:null, tag:'', rating:5, reviews:44 },
+];
+
+let cart = [];
+let activeFilter = 'Semua';
+let searchQuery = '';
+
+function renderProducts(list) {
+  const grid = document.getElementById('prod-grid');
+  if (!list.length) { grid.innerHTML = '<p style="color:var(--muted);grid-column:1/-1;padding:40px 0;text-align:center">Tiada produk dijumpai.</p>'; return; }
+  grid.innerHTML = list.map(p => `
+    <div class="prod-card">
+      <div class="prod-img">
+        <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3"/><circle cx="13" cy="17" r="3"/><circle cx="21" cy="17" r="3"/><path d="M13 17h-4M21 14v-4a2 2 0 0 0-2-2h-4.5l-3 4"/></svg>
+        ${p.tag === 'sale' ? '<span class="prod-tag tag-sale">-'+ Math.round((1-p.price/p.oldPrice)*100) +'%</span>' : ''}
+        ${p.tag === 'new' ? '<span class="prod-tag tag-new">Baru</span>' : ''}
+        ${p.tag === 'hot' ? '<span class="prod-tag tag-hot">Hot</span>' : ''}
+        <div class="prod-wish"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      </div>
+      <div class="prod-body">
+        <div class="prod-brand">${p.brand}</div>
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-rating">
+          <span class="stars">${'★'.repeat(p.rating)}${'☆'.repeat(5-p.rating)}</span>
+          <span class="rating-count">(${p.reviews})</span>
+        </div>
+        <div class="prod-bottom">
+          <div>
+            ${p.oldPrice ? `<span class="prod-old">RM ${p.oldPrice}</span>` : ''}
+            <span class="prod-price">RM ${p.price}</span>
+          </div>
+          <button class="add-btn" onclick="addToCart(${p.id})">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Tambah
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function getFiltered() {
+  return products.filter(p => {
+    const matchFilter = activeFilter === 'Semua' || p.brand === activeFilter || p.cat === activeFilter;
+    const matchSearch = !searchQuery || p.name.toLowerCase().includes(searchQuery) || p.brand.toLowerCase().includes(searchQuery);
+    return matchFilter && matchSearch;
+  });
+}
+
+function setFilter(el, val) {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  activeFilter = val;
+  renderProducts(getFiltered());
+}
+
+function filterByCategory(cat) {
+  activeFilter = cat;
+  document.querySelectorAll('.chip').forEach(c => { c.classList.remove('active'); if(c.textContent===cat) c.classList.add('active'); });
+  document.getElementById('produk-section').scrollIntoView({behavior:'smooth'});
+  renderProducts(getFiltered());
+}
+
+function filterProducts(val) {
+  searchQuery = val.toLowerCase();
+  renderProducts(getFiltered());
+}
+
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  const existing = cart.find(x => x.id === id);
+  if (existing) existing.qty++;
+  else cart.push({...p, qty: 1});
+  updateCart();
+  showToast('Produk ditambah ke troli!');
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(x => x.id !== id);
+  updateCart();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(x => x.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) removeFromCart(id);
+  else updateCart();
+}
+
+function updateCart() {
+  const count = cart.reduce((s, x) => s + x.qty, 0);
+  const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
+  const badge = document.getElementById('cart-count');
+  badge.textContent = count;
+  badge.style.display = count > 0 ? 'flex' : 'none';
+  document.getElementById('cart-total').textContent = 'RM ' + total;
+  const body = document.getElementById('cart-body');
+  const empty = document.getElementById('cart-empty');
+  if (!cart.length) { empty.style.display = 'block'; body.querySelectorAll('.cart-item').forEach(e=>e.remove()); return; }
+  empty.style.display = 'none';
+  body.querySelectorAll('.cart-item').forEach(e=>e.remove());
+  cart.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'cart-item';
+    div.innerHTML = `
+      <div class="cart-item-img"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3"/><circle cx="13" cy="17" r="3"/><circle cx="21" cy="17" r="3"/><path d="M13 17h-4M21 14v-4a2 2 0 0 0-2-2h-4.5l-3 4"/></svg></div>
+      <div style="flex:1">
+        <div class="cart-item-brand">${item.brand}</div>
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">RM ${item.price}</div>
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+        </div>
+      </div>
+      <button class="cart-remove" onclick="removeFromCart(${item.id})">✕</button>
+    `;
+    body.appendChild(div);
+  });
+}
+
+function toggleCart() {
+  document.getElementById('cart-sidebar').classList.toggle('open');
+  document.getElementById('cart-overlay').classList.toggle('open');
+}
+
+function openModal(type) {
+  document.getElementById('modal-' + type).classList.add('open');
+}
+function closeModal(type) {
+  document.getElementById('modal-' + type).classList.remove('open');
+}
+function switchModal(to) {
+  closeModal(to === 'login' ? 'daftar' : 'login');
+  openModal(to);
+}
+
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', function(e) { if(e.target === this) this.classList.remove('open'); });
+});
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+renderProducts(products);
+</script>
+</body>
+</html>
